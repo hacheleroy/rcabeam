@@ -1251,7 +1251,9 @@ it changes.</p>
 <a href="#rcabeam.gpu.OpwWorkspace(channel_shape)" class="headerlink" title="Permanent link">&para;</a></h4>              (<code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple">tuple</a>[<a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a>, <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a>, <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a>, <a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#int">int</a>]</code>)
           –
           <div class="doc-md-description">
-            <p><code>(samples, channels, angles, frames)</code> of the RC and CR inputs, samples &gt;= 2.</p>
+            <p><code>(samples, channels, angles, frames)</code> of the RC and CR inputs, samples &gt;= 2.
+Use an even frame count: an odd one falls back to a kernel that is about
+three times slower, with the same result.</p>
           </div>
         </li>
         <li class="doc-section-item field-body">
