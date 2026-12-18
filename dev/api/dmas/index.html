@@ -279,8 +279,6 @@
       
         
       
-        
-      
     
     
     
@@ -507,8 +505,6 @@
       
         
           
-        
-      
         
       
         
@@ -891,35 +887,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../bti/" class="md-nav__link">
-        
-  
-  
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-waypoints" viewBox="0 0 24 24"><path d="m10.586 5.414-5.172 5.172M18.586 13.414l-5.172 5.172M6 12h12"/><circle cx="12" cy="20" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="12" r="2"/></svg>
-  
-  <span class="md-ellipsis">
-    
-  
-  Backscatter Tensor Imaging
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-                
-              
-                
-                  
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../gpu/" class="md-nav__link">
         
   
@@ -1199,8 +1166,6 @@
       
         
           
-        
-      
         
       
         
@@ -1613,14 +1578,16 @@ on a focused target at every depth.</p>
 
         <p>Faster approximate DMAS-CCF-ACF on the GPU.</p>
 <p>Channels are delayed through tables at half-sample steps. The per-angle sums, used
-by the ACF, are beamformed on one reference plane per aperture at the center of
-the grid, interpolated in depth with cubic splines and mapped to the other planes
-with the two-stage row-column method of Præsius, Jørgensen and Jensen,
+by the ACF, are beamformed on three reference planes per aperture, interpolated in
+depth with cubic splines and mapped from the nearest reference plane to the other
+planes with the two-stage row-column method of Præsius, Jørgensen and Jensen,
 "Real-Time Full-Volume Row-Column Imaging", IEEE TUFFC 72(1), 2025,
 https://doi.org/10.1109/TUFFC.2024.3509683. That mapping was derived for
-diverging waves; with plane waves it loses accuracy away from the reference plane
-(about 0.3 wavelengths of path error at 15 MHz and ±4 mm), which adds to this
-method's error. Experimental: not validated on acquired data.</p>
+diverging waves; with plane waves it leaves a path error on the off-axis channels
+that grows linearly with the distance to the reference plane, about
+<code>distance * tan(angle / 2) / (8 * fnumber**2)</code>. One central plane gives about 0.3
+wavelengths at 15 MHz and ±4 mm; three planes cut the distance, and the error, to a
+third. Experimental: not validated on acquired data.</p>
 
 
 
@@ -1862,7 +1829,7 @@ but the reconstruction is slower.</p>
               <code><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError">ValueError</a></code>
             –
           <div class="doc-md-description">
-            <p>An input shape differs from <code>channel_shape</code>.</p>
+            <p>An input shape differs from <code>channel_shape</code>, or an input is not complex64.</p>
           </div>
         </li>
     </ul>
